@@ -20,7 +20,10 @@ months = sorted({r["年月"] for r in rows})
 issued = {(r["年月"], r["チェーン"]): float(r["累積発行額 (億円)"]) / 10 for r in rows}
 assert {c for _, c in issued} == set(CHAINS), "unknown chain in the CSV"
 
-total = [sum(issued[m, c] for c in CHAINS) for m in months]
+# The CSV has the exact total on one row per month; summing the rounded chains drifts
+whole = {r["年月"]: float(r["全体累積発行額 (億円)"]) / 10 for r in rows if r["全体累積発行額 (億円)"]}
+total = [whole[m] for m in months]
+assert all(abs(whole[m] - sum(issued[m, c] for c in CHAINS)) < 0.003 for m in months)
 share = issued[months[-1], "Polygon"] / total[-1]
 
 fig, ax = plt.subplots(figsize=(11, 6.2))
