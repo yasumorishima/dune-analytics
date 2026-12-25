@@ -101,7 +101,7 @@ def generate_readme_section(monthly_rows: list[dict], daily_rows: list[dict], up
             g_circ = latest_avl.get("全体累積流通額 (億円)", "N/A")
             latest_month = latest_avl.get("年月", "")
             lines.append("")
-            lines.append(f"**Global Total ({latest_month})**: Issuance {g_iss} B JPY / Redemption {g_red} B JPY / Circulating {g_circ} B JPY")
+            lines.append(f"**Global Total ({latest_month}, in ¥100 million)**: Issuance {g_iss} / Redemption {g_red} / Circulating {g_circ}")
 
     # Daily latest info
     if daily_rows:
@@ -112,7 +112,7 @@ def generate_readme_section(monthly_rows: list[dict], daily_rows: list[dict], up
         lines.append(f"**Latest date**: {latest_date} / **Total unique users**: {total_users:,}" if isinstance(total_users, (int, float)) else f"**Latest date**: {latest_date} / **Total unique users**: {total_users}")
 
     lines.append("")
-    lines.append(f"*Last updated: {updated}*")
+    lines.append(f"*Last fetched: {updated}*")
 
     return "\n".join(lines)
 

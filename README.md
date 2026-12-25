@@ -1,12 +1,12 @@
 # Dune Analytics - JPYC Stablecoin Tracker
 
-On-chain data analysis of **JPYC** (Japan's yen-pegged stablecoin, launched October 27, 2025) using [Dune Analytics](https://dune.com). Data is automatically fetched weekly via GitHub Actions.
+On-chain data analysis of **JPYC** (Japan's yen-pegged stablecoin, launched October 27, 2025) using [Dune Analytics](https://dune.com). The data runs through 2026-07-06; the weekly fetch on GitHub Actions is switched off.
 
 **[View Dashboard on Dune](https://dune.com/shogaku_toushi/jpyc-date)** · **[Data on Hugging Face](https://huggingface.co/datasets/yasumorishima/jpyc-data)**
 
 ![JPYC Dashboard](images/jpyc-dashboard.png)
 
-## Latest Data (Cumulative, Billion JPY)
+## Latest Data (cumulative, in ¥100 million = 億円; 10 = ¥1 billion)
 
 <!-- LATEST_DATA_START -->
 | Month | Chain | Issuance | Redemption | Circulating |
@@ -42,20 +42,20 @@ On-chain data analysis of **JPYC** (Japan's yen-pegged stablecoin, launched Octo
 | 2025-10 | Ethereum | 0.27 | 0 | 0.27 |
 | 2025-10 | Polygon | 0.46 | 0 | 0.46 |
 
-**Global Total (2026-07)**: Issuance 38.14 B JPY / Redemption 0 B JPY / Circulating 38.14 B JPY
+**Global Total (2026-07, in ¥100 million)**: Issuance 38.14 / Redemption 0 / Circulating 38.14
 
 **Latest date**: 2026-07-06 / **Total unique users**: 142,019
 
-*Last updated: 2026-08-24T01:06:59Z*
+*Last fetched: 2026-08-24T01:06:59Z*
 <!-- LATEST_DATA_END -->
 
 ## What This Tracks
 
 | Metric | Description |
 |--------|-------------|
-| Issuance (Billion JPY) | Amount sent from JPYC corporate wallets to customers |
-| Redemption (Billion JPY) | Amount returned from customers to JPYC corporate wallets |
-| Circulating Supply (Billion JPY) | Issuance - Redemption |
+| Issuance (¥100 million) | Amount sent from JPYC corporate wallets to customers |
+| Redemption (¥100 million) | Amount returned from customers to JPYC corporate wallets |
+| Circulating Supply (¥100 million) | Issuance - Redemption |
 | Unique Users | New user count per chain and globally (daily query) |
 | Chains | Ethereum, Polygon, Avalanche |
 
@@ -71,7 +71,7 @@ On-chain data analysis of **JPYC** (Japan's yen-pegged stablecoin, launched Octo
 
 ## Automation
 
-Data is automatically fetched every Monday 09:00 JST via GitHub Actions using the [Dune API](https://docs.dune.com/api-reference/overview/introduction). CSV data is committed to this repo and mirrored to a [Hugging Face dataset](https://huggingface.co/datasets/yasumorishima/jpyc-data) as the canonical cloud store.
+While it is switched on, the GitHub Actions workflow fetches the data every Monday 09:00 JST using the [Dune API](https://docs.dune.com/api-reference/overview/introduction). CSV data is committed to this repo and mirrored to a [Hugging Face dataset](https://huggingface.co/datasets/yasumorishima/jpyc-data) as the canonical cloud store.
 
 ```
 GitHub Actions (cron) → Dune API (get_latest_result, run_query fallback) → CSV + README update → git push + Hugging Face mirror
