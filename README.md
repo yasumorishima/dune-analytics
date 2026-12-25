@@ -4,7 +4,9 @@ On-chain data analysis of **JPYC** (Japan's yen-pegged stablecoin, launched Octo
 
 **[View Dashboard on Dune](https://dune.com/shogaku_toushi/jpyc-date)** · **[Data on Hugging Face](https://huggingface.co/datasets/yasumorishima/jpyc-data)**
 
-![JPYC Dashboard](images/jpyc-dashboard.png)
+![Bar chart of the cumulative JPYC issued each month from October 2025 to July 2026, split by chain: ¥3.81 billion in total, ¥2.81 billion of it on Polygon](images/jpyc-issuance.png)
+
+*Drawn from [data/jpyc_monthly.csv](data/jpyc_monthly.csv) by [scripts/make_chart.py](scripts/make_chart.py). July 2026 covers only the first six days.*
 
 ## Latest Data (cumulative, in ¥100 million = 億円; 10 = ¥1 billion)
 
@@ -93,6 +95,7 @@ GitHub Actions (cron) → Dune API (get_latest_result, run_query fallback) → C
 | [queries/jpyc_daily.sql](queries/jpyc_daily.sql) | Daily aggregation query v1 |
 | [queries/jpyc_daily_v2.sql](queries/jpyc_daily_v2.sql) | Daily aggregation query v2 (current) |
 | [scripts/fetch_jpyc.py](scripts/fetch_jpyc.py) | Dune API fetch script |
+| [scripts/make_chart.py](scripts/make_chart.py) | Draws the chart above from the monthly CSV |
 | [data/](data/) | Auto-updated CSV data |
 | [docs/jpyc_analysis_blog.md](docs/jpyc_analysis_blog.md) | Detailed explanation (Japanese) |
 
